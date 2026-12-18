@@ -77,7 +77,7 @@
 
   /* ---------- Gong ---------- */
   let ctx = null, gongBuffer = null, gain = null;
-  let volume = store.get("volume", 0.35);
+  let volume = store.get("volume", 0.6);
   $("#volume").value = volume;
   $("#volume").addEventListener("input", (e) => {
     volume = Number(e.target.value);
