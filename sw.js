@@ -1,4 +1,4 @@
-const CACHE = "meditations-v2";
+const CACHE = "meditations-v3";
 const FILES = ["./", "index.html", "styles.css", "data.js", "app.js", "bell.mp3",
   "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 
