@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meditations</title>
+  <meta name="theme-color" content="#1d2420">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Meditations">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <!-- Today -->
+    <section id="view-today" class="view active" aria-labelledby="today-title">
+      <p class="eyebrow" id="today-date"></p>
+      <h1 id="today-title">Today</h1>
+      <article class="card reflection">
+        <p class="eyebrow">Reflection <span id="reflection-num"></span></p>
+        <h2 id="reflection-title"></h2>
+        <p id="reflection-body"></p>
+        <p class="practice"><span>Practice</span> <span id="reflection-practice"></span></p>
+        <p class="source" id="reflection-source"></p>
+        <div class="row">
+          <button class="ghost" id="prev-reflection" aria-label="Previous reflection">‹ Previous</button>
+          <button class="ghost" id="next-reflection" aria-label="Next reflection">Next ›</button>
+        </div>
+      </article>
+      <h2 class="section">How long do you have?</h2>
+      <div class="lengths" id="today-lengths"></div>
+    </section>
+
+    <!-- Guided -->
+    <section id="view-guided" class="view" aria-labelledby="guided-title">
+      <h1 id="guided-title">Guided</h1>
+      <p class="lead">Each session opens in its own site or app.</p>
+      <div class="chips" id="length-chips" role="tablist"></div>
+      <ul class="sessions" id="session-list"></ul>
+    </section>
+
+    <!-- Timer -->
+    <section id="view-timer" class="view" aria-labelledby="timer-title">
+      <h1 id="timer-title">Sit</h1>
+      <p class="lead">A silent sit, with a gong at the start and the end.</p>
+      <div class="chips" id="timer-chips"></div>
+      <div class="dial" id="dial">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="track" cx="100" cy="100" r="90"/>
+          <circle class="progress" id="progress" cx="100" cy="100" r="90"/>
+        </svg>
+        <div class="time" id="time" aria-live="polite">10:00</div>
+      </div>
+      <div class="row center">
+        <button class="primary" id="start">Begin</button>
+        <button class="ghost hidden" id="stop">End early</button>
+      </div>
+      <label class="volume">Gong volume
+        <input type="range" id="volume" min="0.05" max="1" step="0.05">
+      </label>
+      <button class="ghost small" id="test-bell">Hear the gong</button>
+      <p class="note" id="timer-note"></p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-view="today" class="active">Today</button>
+    <button data-view="guided">Guided</button>
+    <button data-view="timer">Sit</button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
