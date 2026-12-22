@@ -1,5 +1,5 @@
-const CACHE = "meditations-v3";
-const FILES = ["./", "index.html", "styles.css", "data.js", "app.js", "bell.mp3",
+const CACHE = "meditations-v4";
+const FILES = ["./", "index.html", "styles.css", "data.js", "lessons.js", "app.js", "bell.mp3",
   "manifest.webmanifest", "icons/icon-192.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

@@ -158,3 +158,12 @@ body.sitting .time { opacity: .55; }
   font-size: .95rem;
 }
 .tabs button.active { color: var(--accent); font-weight: 600; }
+
+.lesson { margin: 0 0 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.lesson summary { cursor: pointer; color: var(--accent); font-weight: 600; list-style: none; min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.lesson summary::-webkit-details-marker { display: none; }
+.lesson .chev { display: inline-block; transition: transform .2s; }
+.lesson[open] .chev { transform: rotate(180deg); }
+.lesson p { line-height: 1.6; }
+.goto { display: flex; gap: 8px; align-items: center; margin-top: 12px; color: var(--muted); font-size: .85rem; }
+.goto input { width: 5.5em; min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; }

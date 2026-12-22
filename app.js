@@ -29,9 +29,25 @@
     $("#reflection-body").textContent = r.body;
     $("#reflection-practice").textContent = r.practice;
     $("#reflection-source").textContent = "Read more: What the Buddha Taught, " + CH[r.ch];
+    const lesson = (typeof LESSONS !== "undefined" && LESSONS[i]) || "";
+    $("#lesson").hidden = !lesson;
+    $("#lesson-text").textContent = lesson;
+    $("#today-reflection").hidden = offset % n === 0;
   }
+  const todayIndex = () => ((dayNumber % REFLECTIONS.length) + REFLECTIONS.length) % REFLECTIONS.length;
   $("#prev-reflection").addEventListener("click", () => { offset--; renderReflection(); });
   $("#next-reflection").addEventListener("click", () => { offset++; renderReflection(); });
+  $("#today-reflection").addEventListener("click", () => { offset = 0; renderReflection(); });
+  $("#goto-num").max = REFLECTIONS.length;
+  $("#goto-num").placeholder = "1–" + REFLECTIONS.length;
+  $("#goto-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const k = parseInt($("#goto-num").value, 10);
+    if (!(k >= 1 && k <= REFLECTIONS.length)) { $("#goto-num").focus(); return; }
+    offset = k - 1 - todayIndex();
+    $("#goto-num").value = "";
+    renderReflection();
+  });
   renderReflection();
 
   const todayLengths = $("#today-lengths");
