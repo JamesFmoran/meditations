@@ -25,11 +25,21 @@
         <h2 id="reflection-title"></h2>
         <p id="reflection-body"></p>
         <p class="practice"><span>Practice</span> <span id="reflection-practice"></span></p>
+        <details class="lesson" id="lesson">
+          <summary>Full lesson <span class="chev" aria-hidden="true">▾</span></summary>
+          <p id="lesson-text"></p>
+        </details>
         <p class="source" id="reflection-source"></p>
         <div class="row">
           <button class="ghost" id="prev-reflection" aria-label="Previous reflection">‹ Previous</button>
+          <button class="ghost" id="today-reflection" hidden>Today</button>
           <button class="ghost" id="next-reflection" aria-label="Next reflection">Next ›</button>
         </div>
+        <form class="goto" id="goto-form">
+          <label for="goto-num">Go to number</label>
+          <input id="goto-num" type="number" inputmode="numeric" min="1" max="30" placeholder="1–30">
+          <button class="ghost" type="submit">Go</button>
+        </form>
       </article>
       <h2 class="section">How long do you have?</h2>
       <div class="lengths" id="today-lengths"></div>
@@ -74,6 +84,7 @@
   </nav>
 
   <script src="data.js"></script>
+  <script src="lessons.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
