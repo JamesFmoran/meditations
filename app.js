@@ -24,7 +24,7 @@
     const n = REFLECTIONS.length;
     const i = (((dayNumber + offset) % n) + n) % n;
     const r = REFLECTIONS[i];
-    $("#reflection-num").textContent = `${i + 1} of ${n}`;
+    $("#reflection-num").textContent = `${r.n} of ${n}`;
     $("#reflection-title").textContent = r.title;
     $("#reflection-body").textContent = r.body;
     $("#reflection-practice").textContent = r.practice;
@@ -44,7 +44,7 @@
     e.preventDefault();
     const k = parseInt($("#goto-num").value, 10);
     if (!(k >= 1 && k <= REFLECTIONS.length)) { $("#goto-num").focus(); return; }
-    offset = k - 1 - todayIndex();
+    offset = REFLECTIONS.findIndex((r) => r.n === k) - todayIndex();
     $("#goto-num").value = "";
     renderReflection();
   });
